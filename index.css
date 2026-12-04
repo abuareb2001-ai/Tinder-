@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 8 8 11;
+  --color-primary: 212 175 55;
+  --color-secondary: 24 24 31;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  background: rgb(var(--color-bg));
+  color: #f4f1ea;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: 'Amiri', 'Tajawal', serif;
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #f8ebc0 0%, #e3c268 38%, #d4af37 62%, #a8801f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-line {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
+
+.card-shadow {
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(212, 175, 55, 0.1);
+}
+
+.atmosphere {
+  background-image:
+    radial-gradient(1100px 560px at 85% -12%, rgba(212, 175, 55, 0.16), transparent 62%),
+    radial-gradient(900px 520px at -5% 108%, rgba(96, 78, 168, 0.18), transparent 62%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+/* ── مؤثرات الاحتفال ── */
+.confetti-piece {
+  position: absolute;
+  top: -8%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0) rotate(0deg) scale(var(--s, 1));
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 112vh, 0) rotate(var(--spin, 540deg)) scale(var(--s, 1));
+  }
+}
+
+.celebrate-card {
+  animation: celebrateIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes celebrateIn {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.celebrate-badge {
+  animation: badgePop 0.7s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.35) rotate(-20deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.14) rotate(5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.celebrate-ring {
+  animation: ringPulse 1.8s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.burst-sticker {
+  top: 50%;
+  left: 50%;
+  margin: -12px 0 0 -12px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: stickerBurst 1.35s cubic-bezier(0.2, 0.8, 0.3, 1) 1 both;
+}
+
+@keyframes stickerBurst {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0), var(--ty, 0)) scale(1) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+}
+
+.reward-fill {
+  transform-origin: left center;
+  animation: rewardFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes rewardFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece,
+  .celebrate-ring,
+  .burst-sticker {
+    animation: none;
+    opacity: 0;
+  }
+  .reward-fill {
+    animation-duration: 0.01s;
+  }
+}
